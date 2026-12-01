@@ -20,6 +20,12 @@ PREVIEWS = {
     "projects/interceptor-keyboard-mouse/": (
         "interceptor-keyboard-mouse", "Interceptor Keyboard & Mouse",
         "Remap a specific keyboard or mouse.", "keys", "en"),
+    "projects/interceptor-keyboard-mouse-read/": (
+        "interceptor-keyboard-mouse-read", "Interceptor Keyboard Mouse READ",
+        "Identify and remap keyboard or mouse input by device.", "keys", "en"),
+    "fr/essayer-interceptor-read/": (
+        "interceptor-keyboard-mouse-read-fr", "Interceptor Keyboard Mouse READ",
+        "Identifie et remappe les entrées de chaque clavier et souris.", "keys", "fr"),
     "projects/interceptor-gamepad-controller/": CONTROLLER_PREVIEW,
     "guides/gamepad-controller-first-run/": CONTROLLER_PREVIEW,
     "fr/remapper-manette-windows/": (
