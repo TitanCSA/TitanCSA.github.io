@@ -24,6 +24,7 @@ if indexnow_key:assert re.fullmatch(r'[a-f0-9]{32}',indexnow_key)
 featured={
     'interceptor':("Interceptor","Interceptor | Windows keyboard, mouse and gamepad filter","Use a single C++17 SDK to observe and transform supported physical keyboard, mouse and controller input on Windows."),
     'interceptor-keyboard-mouse':("Interceptor-Keyboard-Mouse","Interceptor Keyboard & Mouse | Per-device keyboard and mouse remapping on Windows","Distinguish physical keyboards and mice and remap input from selected devices with a Windows filter and C++17 SDK."),
+    'interceptor-keyboard-mouse-read':("Interceptor-Keyboard-Mouse-READ","Interceptor Keyboard Mouse READ | Per-device keyboard and mouse input on Windows","Capture and remap keyboard and mouse input through the Windows class-read path with a signed driver and C++17 SDK."),
     'interceptor-gamepad-controller':("Interceptor-Gamepad-Controller","Interceptor Gamepad & Controller | Windows controller remapping for physical gamepads","Inspect and adjust input from compatible Windows gamepads with a controller-focused C++17 SDK, including stick curves, deadzones and button changes."),
     'vdevice':("Vdevice","Vdevice | Virtual USB keyboard, mouse and gamepad SDK for Windows","Create virtual USB devices on Windows with a C++17 SDK for descriptors, endpoints, reports and control data."),
     'interception-v2':("Interception-V2","Interception V2 | Windows keyboard and mouse driver for the original Interception C API","Evaluate legacy applications using the original Interception C SDK against TitanCSA’s independently maintained keyboard and mouse driver."),
@@ -35,6 +36,7 @@ featured_paths_fr['Titan-Audio-Link']='/fr/micro-virtuel-titan-audio-link/'
 featured_paths_fr['Interceptor']='/fr/essayer-interceptor/'
 featured_paths_fr['Interceptor-Gamepad-Controller']='/fr/remapper-manette-windows/'
 featured_paths_fr['Interceptor-Keyboard-Mouse']='/fr/tester-deux-claviers-windows/'
+featured_paths_fr['Interceptor-Keyboard-Mouse-READ']='/fr/essayer-interceptor-read/'
 featured_paths_fr['Vdevice']='/fr/souris-usb-virtuelle-vdevice/'
 featured_paths_fr['Interception-V2']='/fr/migrer-interception-v2/'
 first_run_paths_en={
@@ -204,6 +206,7 @@ pages={
  'fr/remapper-manette-windows/':('Tester et remapper une manette sous Windows — TitanCSA','Installe la démo Interceptor Gamepad & Controller, vérifie la réponse de ta manette et essaie un exemple de zone morte du stick.','guides/gamepad-controller-first-run-fr.html'),
  'guides/gamepad-controller-first-run/':('Test and remap a physical gamepad on Windows — TitanCSA','Identify HID, XUSB, XInputHID or GIP input, use the signed controller demo and try the C++ stick deadzone example.','guides/gamepad-controller-first-run.html'),
  'guides/keyboard-mouse-first-run/':('Identify two keyboards on Windows with Interceptor Keyboard & Mouse — TitanCSA','Install the signed demo and use the input viewer to tell two keyboards apart before changing any mapping.','guides/keyboard-mouse-first-run.html'),
+ 'fr/essayer-interceptor-read/':('Essayer Interceptor Keyboard Mouse READ sous Windows','Installe la démo signée et identifie un clavier ou une souris dans le visualiseur.','guides/interceptor-keyboard-mouse-read-fr.html'),
  'fr/essayer-interceptor/':('Essayer Interceptor avec un clavier, une souris ou une manette Windows','Installe la démo signée d’Interceptor. Vérifie les entrées dans le visualiseur ou compile le premier test du SDK C++.','guides/interceptor-first-run-fr.html'),
  'fr/tester-deux-claviers-windows/':('Identifier deux claviers sous Windows avec Interceptor Keyboard & Mouse — TitanCSA','Installe la démo signée et repère quel clavier envoie la touche dans le visualiseur.','guides/keyboard-mouse-first-run-fr.html'),
  'guides/titan-audio-link-first-run/':('Route Windows playback to a virtual microphone — Titan Audio Link','Download the signed Titan Audio Link demo, verify a stereo virtual audio pair on Windows 11, and find the matching commercial package.','guides/titan-audio-link-first-run.html'),
@@ -240,6 +243,7 @@ translations=(
     {'en':'guides/titan-audio-link-obs/','fr':'fr/audio-application-obs/'},
     {'en':'guides/gamepad-controller-first-run/','fr':'fr/remapper-manette-windows/'},
     {'en':'projects/interceptor/','fr':'fr/essayer-interceptor/'},
+    {'en':'projects/interceptor-keyboard-mouse-read/','fr':'fr/essayer-interceptor-read/'},
     {'en':'guides/keyboard-mouse-first-run/','fr':'fr/tester-deux-claviers-windows/'},
     {'en':'guides/interception-v2-migration/','fr':'fr/migrer-interception-v2/'},
     {'en':'guides/verify-windows-driver-package/','fr':'fr/verifier-pilote-windows/'},
@@ -291,6 +295,10 @@ reviewed.update(dict.fromkeys((
     'guides/gamepad-controller-first-run/', 'fr/remapper-manette-windows/', 'projects/interceptor-gamepad-controller/',
     'guides/titan-audio-link-first-run/', 'fr/micro-virtuel-titan-audio-link/',
 ), '2026-11-27'))
+
+read_pages=('projects/interceptor-keyboard-mouse-read/', 'fr/essayer-interceptor-read/')
+published_dates.update(dict.fromkeys(read_pages, '2026-12-01'))
+reviewed.update(dict.fromkeys(read_pages, '2026-12-01'))
 
 
 def render(title,description,path,body,article=False):
@@ -387,7 +395,7 @@ for path,(title,description,source) in pages.items():
         package_check=escape(edition.get('commercial_checked',commercial_checked))
         demo_assets=edition['demo_assets']
         downloads=' · '.join(f'<a href="{demo_assets[role]}">{label}</a>'
-                             for role,label in [('console_installer','Console installer'),('driver','Signed driver ZIP'),
+                             for role,label in [('console_installer','Console installer'),('driver','Signed driver ZIP'),('archive','Complete demo ZIP'),
                                                 ('examples','Examples ZIP'),('sdk','SDK source ZIP'),('checksums','SHA-256 checksums')]
                              if role in demo_assets)
         links=(

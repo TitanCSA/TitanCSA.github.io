@@ -39,6 +39,26 @@
       "output_contains": "Driver answered."
     }
   },
+  "interceptor-keyboard-mouse-read": {
+    "asset_role": "sdk",
+    "sample": "interceptor-read-list-devices.cpp",
+    "implementation": "InterceptorRead.cpp",
+    "app_architectures": [
+      "x64"
+    ],
+    "needs_installed_driver": true,
+    "opens_input_context": true,
+    "starts_demo_timer": true,
+    "sdk_subdirectory": "InterceptorRead",
+    "expected_without_driver": {
+      "exit_code": 2,
+      "output_contains": "Windows 2"
+    },
+    "expected_after_setup": {
+      "exit_code": 0,
+      "output_contains": "READ driver answered."
+    }
+  },
   "interceptor-gamepad-controller": {
     "asset_role": "sdk",
     "sample": "interceptor-status.cpp",

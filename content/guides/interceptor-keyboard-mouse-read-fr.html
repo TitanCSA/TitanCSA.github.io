@@ -1,0 +1,14 @@
+<p class="eyebrow">Pilotes et SDK Windows</p>
+<h1>Essayer Interceptor Keyboard Mouse READ</h1>
+<p class="article-lead">Identifie le clavier ou la souris qui a envoyé une entrée dans le visualiseur Windows.</p>
+<div class="actions"><a class="button primary" href="https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ/releases/download/demo-1.0.11.26-r4/InterceptorSetup.exe">Télécharger l’installateur de la démo</a> <a class="button" href="https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ/releases/download/demo-1.0.11.26-r4/InterceptorExampleUI.exe">Télécharger le visualiseur</a></div>
+<h2 id="first-steps">Premier essai</h2>
+<ol>
+<li>Sous Windows 10 ou 11 x64, désinstalle tout pilote Interceptor classique qui remplace déjà le pilote de ton clavier ou de ta souris. Redémarre si nécessaire.</li>
+<li>Ouvre l’installateur READ en administrateur, confirme l’installation et redémarre si demandé.</li>
+<li>Ouvre le visualiseur en administrateur. Appuie sur une touche ou bouge la souris. L’identifiant indique quel périphérique a envoyé l’entrée. Clique sur <strong>Stop</strong> avant de lancer un exemple.</li>
+</ol>
+<h2>Intégrer le SDK C++17</h2>
+<p>Le pilote met les entrées en file d’attente au niveau de la lecture des pilotes de classe Windows. <code>Receive</code> fournit le lot et l’identifiant de chaque source. <code>Send</code> transmet une entrée à l’identifiant choisi. <code>Close</code> rend les entrées physiques au parcours normal de Windows.</p>
+<p>Le compteur d’une heure commence à la première capture réussie et se réinitialise au prochain redémarrage du noyau Windows.</p>
+<p><a href="/projects/interceptor-keyboard-mouse-read/">Présentation et téléchargements</a> · <a href="https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ/blob/main/docs/API.md">Référence C++</a> · <a href="https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ/blob/main/docs/COMPATIBILITY.md">Compatibilité</a></p>

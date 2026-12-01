@@ -225,6 +225,8 @@ def secondary_registry_rows(rows, edition_order, *, french=False):
     packages = {(row["edition"], row["ecosystem"]): row for row in rows}
     table = []
     for edition in edition_order:
+        if (edition, "maven") not in packages:
+            continue
         project = packages[edition, "maven"]["project"]
         name = escape(project["name"])
         project_url = escape(project["url"], quote=True)

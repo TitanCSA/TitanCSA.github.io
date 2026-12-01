@@ -365,6 +365,12 @@ def first_sdk_check(product, starter_url, language):
         instructions = "Extract the ZIP and open PowerShell in the extracted folder."
         outcome = "Expected after installation" if installed_command else "Expected result"
         verify_setup = "To require the post-install result, run"
+    if sdk["opens_input_context"]:
+        instructions += (
+            " Ouvre PowerShell en administrateur et ferme le visualiseur. Ce test démarre le compteur de la démo."
+            if language == "fr" else
+            " Run PowerShell as administrator and close the input viewer first. This check starts the demo timer."
+        )
     installed_check = (
         f'<p>{verify_setup} <code>{escape(installed_command)}</code>.</p>' if installed_command else "")
     return (
@@ -413,7 +419,7 @@ def write_sdk_reference(path, base, manifest, language):
         guide, download, archive, source = "Guide de premier essai", "Démo signée", "Archive SDK", "Code du test"
         starter = "Pour compiler le premier test natif, décompresse le ZIP de départ et lance la commande de ton édition."
         starter_label = "ZIP de départ"
-        checks = "Ces tests n’ouvrent pas de capture et ne démarrent pas le compteur de la démo."
+        checks = "Le test READ ouvre puis ferme la capture et démarre le compteur. Les autres tests natifs laissent leur compteur de démo à l’arrêt."
         member_label, after, before = "Installateur dans le ZIP", "Après installation", "Sans pilote installé"
         host = "Windows 10 {arch} à partir du build {build}, ou Windows 11 {arch} · droits administrateur pour installer"
         conflicts_label, original = "Si présent, désinstaller avant de changer de pilote", "Interception d’origine"
@@ -426,7 +432,7 @@ def write_sdk_reference(path, base, manifest, language):
         guide, download, archive, source = "First-run guide", "Signed demo", "SDK archive", "Test source"
         starter = "To build the first native check, extract the starter ZIP and run the command for your edition."
         starter_label = "Starter ZIP"
-        checks = "These checks leave input capture closed and the demo timer unstarted."
+        checks = "The READ check opens and closes capture and starts the demo timer. The other native checks leave their demo timers unstarted."
         member_label, after, before = "Installer inside the ZIP", "After setup", "With no driver installed"
         host = "Windows 10 {arch} build {build} or later, or Windows 11 {arch} · administrator rights for setup"
         conflicts_label, original = "If installed, remove before switching drivers", "Original Interception"

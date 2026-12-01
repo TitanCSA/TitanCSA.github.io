@@ -230,8 +230,8 @@
             "runtime_file_by_architecture": { "type": "object", "additionalProperties": { "type": "string" } },
             "app_architectures": { "$ref": "#/$defs/architectures" },
             "needs_installed_driver": { "type": "boolean" },
-            "opens_input_context": { "const": false },
-            "starts_demo_timer": { "const": false },
+            "opens_input_context": { "type": "boolean" },
+            "starts_demo_timer": { "type": "boolean" },
             "installed_validation_url": { "$ref": "#/$defs/url" },
             "expected_without_driver": { "$ref": "#/$defs/checkOutcome" },
             "expected_after_setup": { "$ref": "#/$defs/checkOutcome" }

@@ -6,7 +6,7 @@
       "slug": "interceptor",
       "setup_requirements": {
         "windows_10_minimum_build": 16299,
-        "documented_conflicts": ["interceptor-keyboard-mouse", "interceptor-gamepad-controller", "interception-v2"]
+        "documented_conflicts": ["interceptor-keyboard-mouse", "interceptor-gamepad-controller", "interception-v2", "interceptor-keyboard-mouse-read"]
       },
       "demo": "1.4.23.0",
       "tag": "v1.4.23.0-demo-r3",
@@ -40,7 +40,7 @@
       "slug": "interceptor-keyboard-mouse",
       "setup_requirements": {
         "windows_10_minimum_build": 16299,
-        "documented_conflicts": ["interceptor", "interception-v2"]
+        "documented_conflicts": ["interceptor", "interception-v2", "interceptor-keyboard-mouse-read"]
       },
       "demo": "1.0.5.4",
       "tag": "v1.0.5.4-demo-r3",
@@ -69,6 +69,47 @@
         "checksums": "b4562993de26c2a439e9cedbf61b6f1c0094404a6acb5e650fa424194160b2a8",
         "viewer": "025d42f8f9107805226ed4f35ae2c6151d0a38a353a70934076b1b731690cc58",
         "console_installer": "f8a1a5b9607079630aa577a28441588d62839a5b37c9b846c9d2ea18fd166576"
+      }
+    },
+    {
+      "slug": "interceptor-keyboard-mouse-read",
+      "setup_requirements": {
+        "windows_10_minimum_build": 16299,
+        "documented_conflicts": [
+          "interceptor",
+          "interceptor-keyboard-mouse",
+          "interception-v2"
+        ]
+      },
+      "demo": "1.0.11.26",
+      "tag": "demo-1.0.11.26-r4",
+      "commercial_checked": "2026-12-01",
+      "commercial": {
+        "package_version": "1.0.10.21",
+        "driver_version": "1.0.10.21"
+      },
+      "use": "Identify, remap or forward keyboard and mouse input through the Windows class-read completion path.",
+      "api": "Two-file C++17 READ SDK",
+      "trial_starts": "first successful capture",
+      "note": "The filter exposes compatible keyboard and mouse class input. An endpoint appears after its first input. Remove overlapping mappers first.",
+      "demo_files": {
+        "installer": "InterceptorSetup.exe",
+        "examples": "Interceptor-Keyboard-Mouse-READ-Examples-1.0.11.26.zip",
+        "sdk": "Interceptor-Keyboard-Mouse-READ-SDK-1.0.11.26.zip",
+        "checksums": "SHA256SUMS.txt",
+        "viewer": "InterceptorExampleUI.exe",
+        "console_installer": "InterceptorSetupConsole.exe",
+        "archive": "Interceptor-Keyboard-Mouse-READ-1.0.11.26-demo-r4.zip"
+      },
+      "sdk_sha256": "943fc775b9c9d19b8c552ca838a8f8f0e3db4d57fb1aca298fe28c4f8004b12d",
+      "demo_asset_sha256": {
+        "installer": "41336172e19fd5da2c727c04090f992c3aa77926970698717597c061130cc430",
+        "examples": "86c8da5a548ed79340b6c90b3626148a6d2ac067f04f0e3db5fb3a0b9663ec56",
+        "sdk": "943fc775b9c9d19b8c552ca838a8f8f0e3db4d57fb1aca298fe28c4f8004b12d",
+        "checksums": "a3f6062962be9f856f85024ac127907b0d804cf667c1e5c383cbd0e33b6c5416",
+        "viewer": "b6654c115159005a33750ba04f8a8db7f4a81e5cafecb79d7d232c46cffaed51",
+        "console_installer": "9f1f75cbf6a08a92ef31c3cc5bba53c5f5dd6b81487cf49df38dcae958845fa0",
+        "archive": "92300e21a2624633d62d6c1134b78f6bd90f5daa761d1b3c5de715bf61ba49ba"
       }
     },
     {
@@ -145,7 +186,7 @@
       "slug": "interception-v2",
       "setup_requirements": {
         "windows_10_minimum_build": 16299,
-        "documented_conflicts": ["interceptor", "interceptor-keyboard-mouse", "original-interception"]
+        "documented_conflicts": ["interceptor", "interceptor-keyboard-mouse", "original-interception", "interceptor-keyboard-mouse-read"]
       },
       "demo": "2.0.0.0",
       "tag": "v2.0.0",

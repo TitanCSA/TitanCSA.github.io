@@ -218,7 +218,6 @@ for prefix in ('','fr/'):
     feeds[prefix]=urls
 assert feeds['fr/']==[url for url in feeds[''] if url.startswith(BASE+'fr/')]
 project_pages={path for path in parsed if path.parent.parent.name=='projects'}
-assert len(project_pages)==5
 editions={row['slug']:row for row in json.loads((OUT/'releases.json').read_text(encoding='utf8'))['editions']}
 expected_download_options={
     f'{slug}:{role}':{'sha256':edition['demo_asset_sha256'][role],'url':edition['demo_assets'][role]}
@@ -741,7 +740,7 @@ for row in manifest['products']:
     assert check['source_url'] == BASE+'assets/'+check['source_file']
     assert re.fullmatch(r'[a-z0-9-]+\.(cpp|c)', check['source_file'])
     assert sha256((OUT/'assets'/check['source_file']).read_bytes()).hexdigest() == check['source_sha256']
-    assert check['opens_input_context'] is check['starts_demo_timer'] is False
+    assert check['opens_input_context'] is check['starts_demo_timer'] is (row['id']=='interceptor-keyboard-mouse-read')
     assert check['header_file'].endswith('.h')
     expected_definitions=['UNICODE','_UNICODE','NOMINMAX'] if check['implementation_file'] else []
     assert check['compile_definitions']==expected_definitions

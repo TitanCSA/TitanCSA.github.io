@@ -16,6 +16,7 @@
     "Interception-V2": ["Continue d’utiliser un logiciel qui demande l’ancien pilote Interception.", "Décompresse la démo et suis ses étapes d’installation. Désinstalle l’ancien pilote Interception avant de commencer."],
     "Interceptor": ["Lis ou modifie les entrées de ton clavier, de ta souris ou d’une manette compatible.", "Installe la démo, ouvre le visualiseur fourni et vérifie que ton périphérique y apparaît."],
     "Interceptor-Keyboard-Mouse": ["Lis ou modifie les entrées d’un clavier ou d’une souris que tu choisis.", "Installe la démo, ouvre le visualiseur et appuie sur une touche ou bouge la souris."],
+    "Interceptor-Keyboard-Mouse-READ": ["Lis, modifie ou retransmets les entrées de chaque clavier et souris depuis la pile de lecture Windows.", "Installe la démo signée et ouvre son visualiseur. Appuie sur une touche ou bouge la souris pour afficher son identifiant."],
     "Interceptor-Gamepad-Controller": ["Lis ou modifie les boutons et sticks d’une manette compatible.", "Installe la démo, branche ta manette, ouvre le visualiseur et bouge un stick."],
     "Windows-Input-Filter": ["Utilise les entrées de claviers, souris et manettes dans ton application Windows.", "Ouvre le guide et essaie le pilote et l’exemple fournis pour cette édition."],
     "Windows-Gamepad-Filter": ["Utilise les boutons et les sticks d’une manette physique dans ton application Windows.", "Vérifie la compatibilité de ta manette et lance l’exemple prévu pour elle."],

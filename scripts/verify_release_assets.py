@@ -22,6 +22,7 @@ SOURCE = ROOT / "releases.json"
 RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 SHA256_TAG = re.compile(r"sha256:([0-9a-f]{64})")
 PUBLIC_CHECKOUT = re.compile(r"licences\.configcsa\.com|checkout\.stripe\.com|buy\.stripe\.com", re.I)
+PUBLIC_READ_SDK = "https://licences.configcsa.com/interceptor-keyboard-mouse-read/sdk"
 MARKDOWN_LINK = re.compile(r"\]\((https://[^\s)]+)\)")
 
 
@@ -102,7 +103,10 @@ def verify_download(url, expected, *, check_contact=False):
                         continue
                     data = archive.read(member)
                     encoding = "utf-16" if data.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
-                    if PUBLIC_CHECKOUT.search(data.decode(encoding, errors="replace")):
+                    documentation = data.decode(encoding, errors="replace")
+                    # The pinned READ SDK links to its public API documentation.
+                    documentation = documentation.replace(f"]({PUBLIC_READ_SDK})", "]")
+                    if PUBLIC_CHECKOUT.search(documentation):
                         raise ValueError(f"Public archive documentation contains a checkout link: {url} > {member.filename}")
 
 

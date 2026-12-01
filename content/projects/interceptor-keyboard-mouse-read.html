@@ -1,0 +1,22 @@
+<p class="eyebrow">Windows input SDKs</p>
+<h1>Interceptor Keyboard Mouse READ</h1>
+<p class="article-lead">Identify physical keyboard and mouse input by device, then remap or forward it through the Windows class-read path.</p>
+{{PROJECT_START_LINKS}}
+<div class="actions"><a class="button primary" href="{{DEMO_DOWNLOAD_URL}}">{{DEMO_DOWNLOAD_LABEL}}</a></div>
+<p>For Windows 10 and 11 x64. If a classic Interceptor mapper is installed, remove it with its own installer and restart first.</p>
+<h2 id="first-steps">First steps</h2>
+<ol>
+<li>Run the demo installer as administrator and choose <strong>Yes</strong> to install. Restart Windows if prompted.</li>
+<li>Run the <a href="https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ/releases/download/demo-1.0.11.26-r4/InterceptorExampleUI.exe">input viewer</a> as administrator.</li>
+<li>Press a key or move a mouse. The viewer shows its endpoint and forwards the input. Click <strong>Stop</strong> before starting another capture app.</li>
+</ol>
+<p><a href="/fr/essayer-interceptor-read/" lang="fr">Premiers pas en français</a> · <a href="https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ/blob/main/docs/INSTALLATION.md">Installation and removal</a></p>
+<h2>How READ handles input</h2>
+<p>The signed driver filters completed reads from the Windows keyboard and mouse class stacks. An application receives a batch from the kernel queue with <code>Receive</code>, identifies the source using <code>Input::DeviceID</code>, then calls <code>Send</code> for each packet it forwards. <code>Close</code> releases capture. Device IDs identify current endpoints and may change after reconnecting a device.</p>
+<p>The classic Keyboard &amp; Mouse edition provides a separate mapper, SDK and driver-switching API. Choose READ for its class-read API and use the SDK that matches the installed driver. <a href="/projects/interceptor-keyboard-mouse/">Classic edition</a> · <a href="https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ/blob/main/docs/API.md">READ C++17 API</a></p>
+{{RELEASE_TERMS}}
+<details class="more-info">
+<summary>Downloads, compatibility and validation</summary>
+{{RELEASE_DETAILS}}
+<p><a href="https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ/blob/main/docs/COMPATIBILITY.md">Compatibility and Windows VM coverage</a> · <a href="https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ/blob/main/docs/DEMO-VALIDATION.md">Demo validation scope</a></p>
+</details>

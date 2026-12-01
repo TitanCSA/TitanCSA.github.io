@@ -45,6 +45,20 @@
       "plain_first_step": "Install the demo and open the input viewer. Press a key or move the mouse to check that Windows sees it."
     },
     {
+      "name": "Interceptor-Keyboard-Mouse-READ",
+      "url": "https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ#readme",
+      "category": "physical-input",
+      "category_title": "Physical input",
+      "description": "Remap individual keyboards and mice through the Windows class-read stack.",
+      "first_step": "Install the signed demo and use the matching input viewer.",
+      "kind": "Driver SDK",
+      "start_without_adding_driver": false,
+      "start_mode": "Review prerequisites",
+      "known_issue_url": null,
+      "plain_purpose": "Read, modify or forward keyboard and mouse input by device using the Windows class-read filter.",
+      "plain_first_step": "Install the signed demo and open its viewer. Press a key or move a mouse to identify its endpoint."
+    },
+    {
       "name": "Interceptor-Gamepad-Controller",
       "url": "https://github.com/TitanCSA/Interceptor-Gamepad-Controller#readme",
       "category": "physical-input",
