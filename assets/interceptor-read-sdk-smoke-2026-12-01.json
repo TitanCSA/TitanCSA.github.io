@@ -98,5 +98,39 @@
     "existing_mapper": "Interceptor",
     "install_exit_code": 1,
     "message": "Finish uninstalling the previous input mapper (Interceptor) and restart Windows before running this package."
+  },
+  "uninstall_checks": {
+    "installer": "Signed demo console installer",
+    "option": "/uninstall",
+    "results": [
+      {
+        "windows_display_version": "22H2",
+        "windows_build": "19045",
+        "uninstall_exit_codes": [
+          3010,
+          0
+        ],
+        "restarted_between_attempts": true,
+        "after_uninstall": {
+          "running_services": 0,
+          "remaining_driver_store_packages": 0,
+          "class_filters": 0
+        }
+      },
+      {
+        "windows_display_version": "26H2",
+        "windows_build": "26300",
+        "uninstall_exit_codes": [
+          3010,
+          0
+        ],
+        "restarted_between_attempts": true,
+        "after_uninstall": {
+          "running_services": 0,
+          "remaining_driver_store_packages": 0,
+          "class_filters": 0
+        }
+      }
+    ]
   }
 }
