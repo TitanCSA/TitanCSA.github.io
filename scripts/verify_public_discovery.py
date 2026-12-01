@@ -68,7 +68,7 @@ def verify_project_public_files(product, contact):
     assert source.scheme == "https" and source.netloc == "github.com", source.geturl()
     assert re.fullmatch(r"/[\w.-]+/[\w.-]+", source.path), source.geturl()
     host = "raw.githubusercontent.com"
-    address = f"https://{host}{source.path}/refs/heads/main/README.md"
+    address = f"https://{host}{source.path}/main/README.md"
     readme = fetch(address, "text/plain", host=host)
     first_steps = re.search(r"<!-- simple-start:start -->(.*?)<!-- simple-start:end -->", readme, re.S)
     assert first_steps, address
@@ -84,7 +84,7 @@ def verify_project_public_files(product, contact):
     assert "## SDK and packages" in readme and product["first_run_guides"]["en"] + "#first-sdk-check" in readme, address
     if wheel := product.get("python_wheel"):
         assert wheel["guide_urls"]["en"] in readme, address
-    citation_url = f"https://{host}{source.path}/refs/heads/main/CITATION.cff"
+    citation_url = f"https://{host}{source.path}/main/CITATION.cff"
     citation = set(fetch(citation_url, "text/plain", host=host).splitlines())
     for field, value in (("repository-code", product["source"]), ("url", product["overview_url"])):
         assert f"{field}: {value}" in citation, citation_url
