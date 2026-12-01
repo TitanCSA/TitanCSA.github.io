@@ -169,6 +169,37 @@
           "forwarded": 80
         }
       }
-    ]
+    ],
+    "burst_results": [
+      {
+        "os": "22H2",
+        "build": "19045",
+        "submitted_key_cycles": 500,
+        "submitted_left_clicks": 500,
+        "submission_ms": 6009,
+        "observed": {
+          "key_down": 500,
+          "key_up": 500,
+          "left_down": 500,
+          "left_up": 500,
+          "forwarded": 2000
+        }
+      },
+      {
+        "os": "26H2",
+        "build": "26300",
+        "submitted_key_cycles": 500,
+        "submitted_left_clicks": 500,
+        "submission_ms": 6036,
+        "observed": {
+          "key_down": 500,
+          "key_up": 500,
+          "left_down": 500,
+          "left_up": 500,
+          "forwarded": 2000
+        }
+      }
+    ],
+    "submission_ms": "Wall time for the host to submit WMI events."
   }
 }
