@@ -11,6 +11,7 @@
 <li>Press a key or move a mouse. The viewer shows its endpoint and forwards the input. Click <strong>Stop</strong> before starting another capture app.</li>
 </ol>
 <p><a href="/fr/essayer-interceptor-read/" lang="fr">Premiers pas en français</a> · <a href="https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ/blob/main/docs/INSTALLATION.md">Installation and removal</a></p>
+<p><a href="https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ#input-viewer-preview">View the keyboard and mouse tabs</a> or <a href="https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ/blob/main/docs/SELECTED-KEYBOARD.md">remap one keyboard with C++</a>.</p>
 <h2>How READ handles input</h2>
 <p>The signed driver filters completed reads from the Windows keyboard and mouse class stacks. An application receives a batch from the kernel queue with <code>Receive</code>, identifies the source using <code>Input::DeviceID</code>, then calls <code>Send</code> for each packet it forwards. <code>Close</code> releases capture. Device IDs identify current endpoints and may change after reconnecting a device.</p>
 <p>The classic Keyboard &amp; Mouse edition provides a separate mapper, SDK and driver-switching API. Choose READ for its class-read API and use the SDK that matches the installed driver. <a href="/projects/interceptor-keyboard-mouse/">Classic edition</a> · <a href="https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ/blob/main/docs/API.md">READ C++17 API</a></p>
