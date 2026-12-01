@@ -46,6 +46,14 @@ REGISTRIES = {
         "page": "https://www.powershellgallery.com/packages/{name}/{version}",
         "metadata": "https://www.powershellgallery.com/api/v2/Packages(Id='{name}',Version='{version}')",
     },
+    "pubdev": {
+        "label": "Dart",
+        "runtime": "Dart 3.7+",
+        "command": "dart pub add {name}:{version}",
+        "page": "https://pub.dev/packages/{name}/versions/{version}",
+        "metadata": "https://pub.dev/api/packages/{name}/versions/{version}",
+        "context": "Dart project directory with a pubspec.yaml file",
+    },
     "cargo": {
         "label": "Rust",
         "runtime": "Rust 1.82+ with the Windows x64 MSVC toolchain",
@@ -132,9 +140,10 @@ def registry_catalogue(manifest, base):
         ecosystem = row["ecosystem"]
         key = (ecosystem, name.casefold(), version)
         namespace = {"maven": r"io\.github\.titancsa:", "packagist": "titancsa/",
-                     "go": r"github\.com/(?:TitanCSA|titanfyre)/[A-Za-z0-9._-]+/"}.get(ecosystem, "")
+                     "go": r"github\.com/(?:TitanCSA|titanfyre)/(?:[A-Za-z0-9._-]+/)+"}.get(ecosystem, "")
+        version_pattern = r"\d+\.\d+\.\d+(?:\.\d+)?" if ecosystem.startswith("nuget-") else r"\d+\.\d+\.\d+"
         if (key in seen or not re.fullmatch(namespace + r"[A-Za-z0-9._-]+", name)
-                or not re.fullmatch(r"\d+\.\d+\.\d+", version)):
+                or not re.fullmatch(version_pattern, version)):
             raise ValueError(f"Unexpected SDK package identity {key}")
         seen.add(key)
         registry = REGISTRIES[ecosystem]
@@ -246,7 +255,7 @@ def registry_tables(rows, *, french=False, rust_quickstarts=()):
     labels = ("Projet", "Paquet", "Commande") if french else ("Project", "Package", "Install command")
     columns = "".join(f'<th scope="col">{label}</th>' for label in labels)
     sections = []
-    for key in ("nuget-native", "pypi", "npm", "nuget-managed", "powershell", "go", "cargo"):
+    for key in ("nuget-native", "pypi", "npm", "nuget-managed", "powershell", "go", "cargo", "pubdev"):
         registry = REGISTRIES[key]
         language = registry["label"]
         runtime = registry["runtime"]
@@ -272,6 +281,10 @@ def registry_tables(rows, *, french=False, rust_quickstarts=()):
                 filename = escape(check["save_as"], quote=True)
                 label = f"Fichier {filename}" if french else f"Download {filename}"
                 sample = f'<br><a href="{source}" download="{filename}">{label}</a>'
+            if bridge := row["first_check"].get("bridge_archive"):
+                href = escape(bridge["url"], quote=True)
+                label = "Extraire InterceptorReadC.dll dans le dossier du projet" if french else "Extract InterceptorReadC.dll into the project directory"
+                sample += f'<br><a href="{href}">{label}</a>'
             table.append(
                 f'<tr id="{anchor}"><th scope="row"><a href="{project_url}">{name}</a></th>'
                 f'<td class="package-links"><a href="{package_url}">{package}</a>{guide}</td><td><code>{command}</code>{sample}</td></tr>'

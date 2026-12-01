@@ -297,7 +297,7 @@
       "required": ["edition", "ecosystem", "name", "version", "package_url", "metadata_url", "install_command", "install_context", "runtime", "architectures", "install_includes_driver_or_application", "first_check"],
       "properties": {
         "edition": { "$ref": "#/$defs/id" },
-        "ecosystem": { "enum": ["npm", "pypi", "nuget-managed", "nuget-native", "powershell", "maven", "packagist", "rubygems", "go", "cargo"] },
+        "ecosystem": { "enum": ["npm", "pypi", "nuget-managed", "nuget-native", "powershell", "maven", "packagist", "rubygems", "go", "cargo", "pubdev"] },
         "name": { "type": "string", "minLength": 1 },
         "version": { "type": "string", "minLength": 1 },
         "package_url": { "$ref": "#/$defs/url" },
@@ -330,10 +330,19 @@
             "expected": { "type": "string", "minLength": 1 },
             "requires_installed_driver": { "type": "boolean" },
             "requires_application": { "type": "boolean" },
-            "opens_input_context": { "const": false },
+            "opens_input_context": { "type": "boolean" },
+            "starts_demo_timer": { "type": "boolean" },
             "source_url": { "$ref": "#/$defs/url" },
             "source_sha256": { "$ref": "#/$defs/sha256" },
             "command_from_app_folder": { "type": "string", "minLength": 1 },
+            "bridge_archive": {
+              "type": "object",
+              "required": ["url", "sha256"],
+              "properties": {
+                "url": { "$ref": "#/$defs/url" },
+                "sha256": { "$ref": "#/$defs/sha256" }
+              }
+            },
             "without_driver_evidence_url": { "$ref": "#/$defs/url" },
             "application_test_evidence_url": { "$ref": "#/$defs/url" },
             "after_setup_command_from_app_folder": { "type": "string", "minLength": 1 },

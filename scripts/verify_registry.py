@@ -4,6 +4,7 @@ from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import sleep
@@ -11,6 +12,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urldefrag, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
+from zipfile import ZipFile
 import json
 import os
 import shlex
@@ -86,6 +88,13 @@ def verify(row, *, maven_mirror=False):
             if archive:
                 available = (available and document["dist"]["tarball"] == archive["url"]
                              and sha256(read(archive["url"])).hexdigest() == archive["sha256"])
+        elif registry == "pubdev":
+            available = (
+                document["pubspec"]["name"] == name and document["version"] == version
+                and document["archive_url"] == archive["url"]
+                and document["archive_sha256"] == archive["sha256"]
+                and sha256(read(archive["url"])).hexdigest() == archive["sha256"]
+            )
         elif registry == "packagist":
             available = any(entry["version"].removeprefix("v") == version
                             and entry["source"]["reference"] == row["source_reference"]
@@ -303,6 +312,12 @@ def check_go_examples(rows):
                     or sha256(archive).hexdigest() != row["verified_archive"]["sha256"]):
                 raise ValueError(f"{identity} archive does not match its published checksum.")
             run("go mod verify")
+            if bridge := check.get("bridge_archive"):
+                payload = read(bridge["url"])
+                if sha256(payload).hexdigest() != bridge["sha256"]:
+                    raise ValueError(f"{identity} bridge does not match its published checksum.")
+                with ZipFile(BytesIO(payload)) as packaged:
+                    (project / "InterceptorReadC.dll").write_bytes(packaged.read("InterceptorReadC.dll"))
             expected = {"interception-v2": {"valid": True, "keyboard": True, "mouse": False},
                         "titan-audio-link": []}.get(row["edition"], {"windows_error": 2})
             if json.loads(run(check["command_from_app_folder"])) != expected:

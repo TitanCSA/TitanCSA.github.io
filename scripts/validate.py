@@ -392,7 +392,7 @@ rows = manifest['sdk_registry']
 other_registries={'maven','packagist','rubygems'}
 language_guide=by_canonical[BASE+'guides/windows-input-sdk-java-php-ruby/']
 language_guide_fr=by_canonical[BASE+'fr/sdk-java-php-ruby/']
-assert {row['ecosystem'] for row in rows} == {'npm','pypi','nuget-managed','nuget-native','powershell','go','cargo'} | other_registries
+assert {row['ecosystem'] for row in rows} == {'npm','pypi','nuget-managed','nuget-native','powershell','go','cargo','pubdev'} | other_registries
 runtime_results={}
 clean_results={}
 for runtime_path, runtime_proof in runtime_reports(OUT/'assets'):
@@ -434,7 +434,9 @@ for row in rows:
     else:
         assert row['package_url'] in packages_en.links and row['package_url'] in packages_fr.links
     assert row['install_includes_driver_or_application'] is False
-    assert row['first_check']['opens_input_context'] is False
+    opens_read_capture = row["edition"] == "interceptor-keyboard-mouse-read"
+    assert row["first_check"]["opens_input_context"] is opens_read_capture
+    assert row["first_check"].get("starts_demo_timer", False) is opens_read_capture
     assert isinstance(row['first_check']['requires_installed_driver'], bool)
     assert isinstance(row['first_check']['requires_application'], bool)
     if example := row['first_check'].get('source_url'):
@@ -500,6 +502,8 @@ for row in rows:
             assert archive['url']==row['metadata_url'].removesuffix('.info')+'.zip'
         if row['ecosystem'] == 'cargo':
             assert urlparse(archive['url']).netloc == 'static.crates.io'
+        if row['ecosystem'] == 'pubdev':
+            assert urlparse(archive['url']).netloc == 'pub.dev'
 assert {row['id'] for row in manifest['products']} == set(editions)
 for row in manifest['products']:
     edition = editions[row['id']]

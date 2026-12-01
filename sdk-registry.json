@@ -796,5 +796,85 @@
       "url": "https://static.crates.io/crates/titan-audio-link/titan-audio-link-1.0.1.crate",
       "sha256": "13017422e54d2d6d1528aa07e5dda2120b81c10e8f72cc4e62c5dc40b1bbdaa0"
     }
+  },
+  {
+    "edition": "interceptor-keyboard-mouse-read",
+    "ecosystem": "nuget-native",
+    "name": "TitanCSA.InterceptorKeyboardMouseRead.Native",
+    "version": "1.0.11.26",
+    "first_check": {
+      "call": "InterceptorRead::ListDevices(), then InterceptorRead::Close()",
+      "expected": "Observed endpoints from the matching READ demo. The list can be empty until input is seen.",
+      "requires_installed_driver": true,
+      "requires_application": false,
+      "opens_input_context": true,
+      "starts_demo_timer": true
+    },
+    "documentation_url": "https://github.com/TitanCSA/sdk-packages/blob/main/projects/Interceptor-Keyboard-Mouse-READ/README.md",
+    "verified_archive": {
+      "url": "https://api.nuget.org/v3-flatcontainer/titancsa.interceptorkeyboardmouseread.native/1.0.11.26/titancsa.interceptorkeyboardmouseread.native.1.0.11.26.nupkg",
+      "sha256": "49661dfcc9c3a76edefd403b57e1ddefc94a61050b8e6a1af13aca0510184669"
+    }
+  },
+  {
+    "edition": "interceptor-keyboard-mouse-read",
+    "ecosystem": "nuget-managed",
+    "name": "TitanCSA.InterceptorKeyboardMouseRead.SDK",
+    "version": "1.0.11.26",
+    "first_check": {
+      "call": "Read.ListDevices(), then Read.Close()",
+      "expected": "Observed endpoints from the matching READ demo. The list can be empty until input is seen.",
+      "requires_installed_driver": true,
+      "requires_application": false,
+      "opens_input_context": true,
+      "starts_demo_timer": true
+    },
+    "documentation_url": "https://github.com/TitanCSA/sdk-packages/blob/main/projects/Interceptor-Keyboard-Mouse-READ/bindings/dotnet/README.md",
+    "verified_archive": {
+      "url": "https://api.nuget.org/v3-flatcontainer/titancsa.interceptorkeyboardmouseread.sdk/1.0.11.26/titancsa.interceptorkeyboardmouseread.sdk.1.0.11.26.nupkg",
+      "sha256": "814c09a35f29784fc19272bcf05f923950beaab7d164eb5e76b6279e65d2db7a"
+    }
+  },
+  {
+    "edition": "interceptor-keyboard-mouse-read",
+    "ecosystem": "pubdev",
+    "name": "interceptor_keyboard_mouse_read",
+    "version": "1.0.11",
+    "first_check": {
+      "call": "Client.listDevices(), then Client.close()",
+      "expected": "Observed endpoints from the matching READ demo. The list can be empty until input is seen.",
+      "requires_installed_driver": true,
+      "requires_application": false,
+      "opens_input_context": true,
+      "starts_demo_timer": true
+    },
+    "documentation_url": "https://github.com/TitanCSA/sdk-packages/blob/main/projects/Interceptor-Keyboard-Mouse-READ/bindings/dart/README.md",
+    "verified_archive": {
+      "url": "https://pub.dev/api/archives/interceptor_keyboard_mouse_read-1.0.11.tar.gz",
+      "sha256": "8517c0372fe84e25b5251844b644a74551b7fe592a80d9ab2a10b95f12fb3498"
+    }
+  },
+  {
+    "edition": "interceptor-keyboard-mouse-read",
+    "ecosystem": "go",
+    "name": "github.com/TitanCSA/sdk-packages/projects/Interceptor-Keyboard-Mouse-READ/bindings/go",
+    "version": "1.0.11",
+    "first_check": {
+      "call": "client.ListDevices(), then client.Close()",
+      "expected": "Observed endpoints from the matching READ demo, or Windows 2 if the driver is absent.",
+      "requires_installed_driver": true,
+      "requires_application": false,
+      "opens_input_context": true,
+      "starts_demo_timer": true,
+      "bridge_archive": {
+        "url": "https://github.com/TitanCSA/sdk-packages/releases/download/keyboard-mouse-read-bindings-v1.0.11.26/InterceptorReadC-1.0.11.26-win-x64.zip",
+        "sha256": "f5a95f4734d6958b46cf3c11d98016798509bf70a620bd235524fae87a12a187"
+      }
+    },
+    "documentation_url": "https://github.com/TitanCSA/sdk-packages/blob/main/projects/Interceptor-Keyboard-Mouse-READ/bindings/go/README.md",
+    "verified_archive": {
+      "url": "https://proxy.golang.org/github.com/!titan!c!s!a/sdk-packages/projects/!interceptor-!keyboard-!mouse-!r!e!a!d/bindings/go/@v/v1.0.11.zip",
+      "sha256": "297f84b4280378fe3a26f9cfc1797f3009ce500426beeb9b57af403d4e4ffa33"
+    }
   }
 ]

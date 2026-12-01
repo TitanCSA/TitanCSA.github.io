@@ -34,6 +34,30 @@ class RegistryDocumentationChecks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "different SDK guide"):
                 registry.verify(row)
 
+    def test_pubdev_verifies_the_download_against_registry_metadata(self):
+        archive = b"reviewed Dart package"
+        row = {
+            "ecosystem": "pubdev",
+            "name": "interceptor_keyboard_mouse_read",
+            "version": "1.0.11",
+            "metadata_url": "https://pub.dev/api/packages/interceptor_keyboard_mouse_read/versions/1.0.11",
+            "verified_archive": {
+                "url": "https://pub.dev/api/archives/interceptor_keyboard_mouse_read-1.0.11.tar.gz",
+                "sha256": sha256(archive).hexdigest(),
+            },
+        }
+        metadata = json.dumps({
+            "version": row["version"],
+            "pubspec": {"name": row["name"]},
+            "archive_url": row["verified_archive"]["url"],
+            "archive_sha256": row["verified_archive"]["sha256"],
+        }).encode()
+        with patch.object(registry, "read", side_effect=[metadata, archive]):
+            self.assertEqual(registry.verify(row), "interceptor_keyboard_mouse_read 1.0.11 (pubdev)")
+        with patch.object(registry, "read", side_effect=[metadata, b"different contents"]):
+            with self.assertRaisesRegex(ValueError, "differs from the reviewed package"):
+                registry.verify(row)
+
     def test_rubygems_documentation_matches_when_declared(self):
         row = {
             "name": "vdevice", "version": "1.0.1", "ecosystem": "rubygems",

@@ -1,6 +1,7 @@
 """Build the standalone first-check programs for the published Go bindings."""
 
 from hashlib import sha256
+from pathlib import Path
 
 
 def write_go_samples(rows, output, base):
@@ -12,7 +13,10 @@ def write_go_samples(rows, output, base):
         result = "value" if check["call"] == "client.Info()" else "json.RawMessage(value)"
         error_type = "Error" if result == "value" else "NativeError"
         filename = f"go-{edition}-check.go"
-        source = f'''package main
+        if check.get("bridge_archive"):
+            source = (Path(__file__).resolve().parents[1] / "assets" / filename).read_bytes()
+        else:
+            source = f'''package main
 
 import (
 	"encoding/json"
