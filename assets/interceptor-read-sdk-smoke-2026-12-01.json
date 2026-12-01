@@ -43,5 +43,60 @@
       "observed_endpoints": 0,
       "result": "READ driver answered."
     }
-  ]
+  ],
+  "additional_guest_checks": [
+    {
+      "windows_guest": {
+        "display_version": "22H2",
+        "build": "19045.3803",
+        "architecture": "x64",
+        "hypervisor": "Hyper-V"
+      },
+      "check": {
+        "call": "InterceptorRead::ListDevices()",
+        "then": "InterceptorRead::Close()",
+        "install_exit_code": 3010,
+        "restarted_before_running": true,
+        "scope": "Driver response and capture release. No physical input was generated for this check."
+      },
+      "results": [
+        {
+          "distribution": "SDK source archive",
+          "process_exit_code": 0,
+          "observed_endpoints": 0,
+          "result": "READ driver answered."
+        },
+        {
+          "distribution": "Conan",
+          "process_exit_code": 0,
+          "observed_endpoints": 0,
+          "result": "READ driver answered."
+        },
+        {
+          "distribution": "NuGet native",
+          "process_exit_code": 0,
+          "observed_endpoints": 0,
+          "result": "READ driver answered."
+        },
+        {
+          "distribution": "vcpkg",
+          "process_exit_code": 0,
+          "observed_endpoints": 0,
+          "result": "READ driver answered."
+        },
+        {
+          "distribution": "Go v1.0.11 with C ABI bridge 1",
+          "process_exit_code": 0,
+          "observed_endpoints": 0,
+          "result": "READ driver answered."
+        }
+      ]
+    }
+  ],
+  "existing_mapper_guard": {
+    "windows_build": "19045.3803",
+    "existing_mapper": "Interceptor",
+    "install_exit_code": 1,
+    "message": "Finish uninstalling the previous input mapper (Interceptor) and restart Windows before running this package."
+  }
 }
