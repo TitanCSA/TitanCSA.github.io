@@ -1,0 +1,47 @@
+{
+  "project": "Interceptor-Keyboard-Mouse-READ",
+  "date": "2026-12-01",
+  "demo_tag": "demo-1.0.11.26-r4",
+  "driver_version": "1.0.11.26",
+  "installer_sha256": "9f1f75cbf6a08a92ef31c3cc5bba53c5f5dd6b81487cf49df38dcae958845fa0",
+  "sdk_archive_sha256": "943fc775b9c9d19b8c552ca838a8f8f0e3db4d57fb1aca298fe28c4f8004b12d",
+  "windows_guest": {
+    "display_version": "26H2",
+    "build": "26300.10075",
+    "architecture": "x64",
+    "hypervisor": "Hyper-V"
+  },
+  "check": {
+    "call": "InterceptorRead::ListDevices()",
+    "then": "InterceptorRead::Close()",
+    "install_exit_code": 3010,
+    "restarted_before_running": true,
+    "scope": "Driver response and capture release. No physical input was generated for this check."
+  },
+  "results": [
+    {
+      "distribution": "SDK source archive",
+      "process_exit_code": 0,
+      "observed_endpoints": 0,
+      "result": "READ driver answered."
+    },
+    {
+      "distribution": "Conan",
+      "process_exit_code": 0,
+      "observed_endpoints": 0,
+      "result": "READ driver answered."
+    },
+    {
+      "distribution": "NuGet native",
+      "process_exit_code": 0,
+      "observed_endpoints": 0,
+      "result": "READ driver answered."
+    },
+    {
+      "distribution": "vcpkg",
+      "process_exit_code": 0,
+      "observed_endpoints": 0,
+      "result": "READ driver answered."
+    }
+  ]
+}
