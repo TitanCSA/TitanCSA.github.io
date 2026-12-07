@@ -12,6 +12,14 @@ INTERCEPTION_PREVIEW = (
     "interception-v2", "Interception V2",
     "Use the original Interception C API on Windows.", "code", "en",
 )
+READ_PREVIEW = (
+    "interceptor-keyboard-mouse-read", "Interceptor Keyboard Mouse READ",
+    "Identify and remap keyboard or mouse input by device.", "keys", "en",
+)
+READ_PREVIEW_FR = (
+    "interceptor-keyboard-mouse-read-fr", "Interceptor Keyboard Mouse READ",
+    "Identifie et remappe les entrées de chaque clavier et souris.", "keys", "fr",
+)
 
 # route: (file stem, product name, first use, visual, language)
 PREVIEWS = {
@@ -20,12 +28,10 @@ PREVIEWS = {
     "projects/interceptor-keyboard-mouse/": (
         "interceptor-keyboard-mouse", "Interceptor Keyboard & Mouse",
         "Remap a specific keyboard or mouse.", "keys", "en"),
-    "projects/interceptor-keyboard-mouse-read/": (
-        "interceptor-keyboard-mouse-read", "Interceptor Keyboard Mouse READ",
-        "Identify and remap keyboard or mouse input by device.", "keys", "en"),
-    "fr/essayer-interceptor-read/": (
-        "interceptor-keyboard-mouse-read-fr", "Interceptor Keyboard Mouse READ",
-        "Identifie et remappe les entrées de chaque clavier et souris.", "keys", "fr"),
+    "projects/interceptor-keyboard-mouse-read/": READ_PREVIEW,
+    "guides/windows-raw-input-or-read/": READ_PREVIEW,
+    "fr/essayer-interceptor-read/": READ_PREVIEW_FR,
+    "fr/raw-input-ou-interceptor-read/": READ_PREVIEW_FR,
     "projects/interceptor-gamepad-controller/": CONTROLLER_PREVIEW,
     "guides/gamepad-controller-first-run/": CONTROLLER_PREVIEW,
     "fr/remapper-manette-windows/": (

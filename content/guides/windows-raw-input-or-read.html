@@ -2,13 +2,13 @@
 <h1>Raw Input or Interceptor READ for two keyboards?</h1>
 <p class="article-lead">Use Windows Raw Input to tell two keyboards apart in your application. Use Interceptor Keyboard Mouse READ when input from just one keyboard needs a different mapping in other Windows applications.</p>
 <h2 id="choose">Choose where the mapping happens</h2>
-<table>
+<div class="table-scroll"><table>
 <thead><tr><th scope="col">Goal</th><th scope="col">Windows input path</th></tr></thead>
 <tbody>
 <tr><td>Run a different shortcut for each keyboard inside your application</td><td>Register for keyboard Raw Input with <code>RegisterRawInputDevices</code>. Read the <code>WM_INPUT</code> message and use <code>RAWINPUTHEADER.hDevice</code> to identify its source.</td></tr>
 <tr><td>Change what other Windows applications receive from one physical keyboard during capture</td><td>Use the signed READ driver and its C++17 SDK. Select the complete <code>DeviceID</code>, modify the chosen packets and forward the input Windows should receive.</td></tr>
 </tbody>
-</table>
+</table></div>
 <p>Raw Input comes with Windows. Use <code>GetRawInputDeviceInfo</code> for device details when a handle is available. The <code>RIDEV_NOLEGACY</code> flag controls legacy messages for the registered application. <a href="https://learn.microsoft.com/en-us/windows/win32/inputdev/about-raw-input">Microsoft’s Raw Input overview</a> · <a href="https://learn.microsoft.com/en-us/windows/win32/inputdev/using-raw-input">Microsoft’s Raw Input examples</a></p>
 <h2 id="test-one-keyboard">Test a mapping on one physical keyboard</h2>
 <p>Use two keyboards, Windows 10 or 11 x64 and a C++17 build environment. The READ demo requires administrator access for setup. Restart if setup asks, then open the input viewer as administrator. Each Windows kernel boot gives the demo up to one hour from the first successful capture. <a href="/projects/interceptor-keyboard-mouse-read/">READ downloads and prerequisites</a></p>
@@ -18,5 +18,9 @@
 <li>Add the H/J example to your capture loop. It swaps the two scan codes for the selected keyboard on both press and release. In a text editor, press H on each keyboard. With a US layout, expect J from the selected device and H from the other.</li>
 <li>Forward every packet you want Windows to receive with <code>Send</code>. Call <code>Close</code> when you stop capture, including on errors. If you reconnect a keyboard, identify its current endpoint again before applying the mapping.</li>
 </ol>
+<figure>
+<img src="/assets/interceptor-read-viewer-keyboard.png" width="1200" height="800" loading="lazy" alt="The keyboard tab with the last input device ID beneath the keyboard layout.">
+<figcaption>The READ demo viewer shows the last device ID below the layout. This preview uses simulated input.</figcaption>
+</figure>
 <p><a href="https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ/blob/main/docs/SELECTED-KEYBOARD.md">C++ example and endpoint handling</a> · <a href="https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ/blob/main/docs/API.md">SDK methods and return values</a></p>
 <p>Device support depends on the Windows class input path and any additional vendor filters. Test the actual keyboard, connection and Windows build you will deploy. <a href="/projects/interceptor-keyboard-mouse-read/#startup-validation">Published startup results and test scope</a></p>

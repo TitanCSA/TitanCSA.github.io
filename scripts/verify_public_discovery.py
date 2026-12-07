@@ -15,6 +15,12 @@ from xml.etree import ElementTree
 BASE = "https://titancsa.github.io/"
 SEARCH_AGENTS = ("Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot")
 PURCHASE_LINK = re.compile(r"licences\.configcsa\.com|checkout\.stripe\.com|buy\.stripe\.com", re.I)
+READ_STOREFRONT = "(https://licences.configcsa.com/interceptor-keyboard-mouse-read)"
+READ_GUIDES = {
+    "en": "guides/windows-raw-input-or-read/",
+    "fr": "fr/raw-input-ou-interceptor-read/",
+}
+READ_STARTUP_REPORT = "assets/interceptor-read-startup-validation-2026-12-04.json"
 PACKAGE_GUIDES = {
     "en": "guides/windows-input-sdk-packages/",
     "fr": "fr/installer-sdk-windows/",
@@ -25,7 +31,7 @@ DOWNLOAD_CHECK_GUIDES = (
 )
 
 
-def fetch(address, content_type=None, *, host="titancsa.github.io"):
+def fetch(address, content_type=None, *, host="titancsa.github.io", public_storefront=""):
     parsed = urlsplit(address)
     assert (parsed.scheme, parsed.netloc) == ("https", host), address
     request = Request(address, headers={"User-Agent": "TitanCSA-Public-Documentation-Audit"})
@@ -34,7 +40,8 @@ def fetch(address, content_type=None, *, host="titancsa.github.io"):
         assert "noindex" not in response.headers.get("X-Robots-Tag", "").lower(), address
         assert not content_type or response.headers.get_content_type() == content_type, address
         document = response.read().decode("utf-8")
-    assert not PURCHASE_LINK.search(document), address
+    checked_links = document.replace(public_storefront, "") if public_storefront else document
+    assert not PURCHASE_LINK.search(checked_links), address
     return document
 
 
@@ -69,7 +76,8 @@ def verify_project_public_files(product, contact):
     assert re.fullmatch(r"/[\w.-]+/[\w.-]+", source.path), source.geturl()
     host = "raw.githubusercontent.com"
     address = f"https://{host}{source.path}/main/README.md"
-    readme = fetch(address, "text/plain", host=host)
+    storefront = READ_STOREFRONT if product["id"] == "interceptor-keyboard-mouse-read" else ""
+    readme = fetch(address, "text/plain", host=host, public_storefront=storefront)
     first_steps = re.search(r"<!-- simple-start:start -->(.*?)<!-- simple-start:end -->", readme, re.S)
     assert first_steps, address
     demo = product["demo"]
@@ -111,6 +119,27 @@ def verify_python_wheel(product, guides, package_guides):
         assert guide in package_guides[language].links, guide
 
 
+def verify_read_guides(product, guides, references, robots, sitemap):
+    evidence_url = BASE + READ_STARTUP_REPORT
+    assert evidence_url in references and all(robots.can_fetch(agent, evidence_url) for agent in SEARCH_AGENTS)
+    report = json.loads(fetch(evidence_url, "application/json"))
+    signed_demo = report["signed_demo"]
+    demo = product["demo"]
+    tag = signed_demo["release_tag"]
+    assert signed_demo["release_url"] == product["source"] + f"/releases/tag/{tag}", evidence_url
+    if tag == demo["tag"]:
+        assert signed_demo["driver_version"] == demo["version"], evidence_url
+        assert signed_demo["demo_archive_sha256"] == demo["assets"]["archive"]["sha256"], evidence_url
+    for language, route in READ_GUIDES.items():
+        address = BASE + route
+        assert address in references and address in sitemap, address
+        assert all(robots.can_fetch(agent, address) for agent in SEARCH_AGENTS), address
+        overview = guides[product["first_run_guides"][language]]
+        page = Guide(address, fetch(address, "text/html"))
+        assert page.canonicals == [address] and overview.address in page.links, address
+        assert {address, evidence_url} <= overview.links, overview.address
+
+
 def main():
     entry = fetch(BASE + "llms.txt", "text/plain")
     assert entry.startswith("# TitanCSA\n"), "llms.txt title"
@@ -144,6 +173,8 @@ def main():
         guides = dict(zip(documents, pool.map(lambda url: Guide(url, fetch(url, "text/html")), documents)))
     for address, page in guides.items():
         assert page.canonicals == [address] and "first-sdk-check" in page.ids, address
+    read = next(product for product in manifest["products"] if product["id"] == "interceptor-keyboard-mouse-read")
+    verify_read_guides(read, guides, references, robots, sitemap)
 
     trial_reports = 0
     for product in manifest["products"]:
@@ -221,6 +252,7 @@ def main():
         "sdk_sources_with_verified_hash": len(sources),
         "archived_python_wheels_with_verified_guides_and_sources": len(wheel_products),
         "timed_demo_reports_with_verified_pins": trial_reports,
+        "read_guides_with_verified_startup_report": len(READ_GUIDES),
         "markdown_languages": sorted(manifest["guides"]),
         "search_agents_allowed_by_robots": list(SEARCH_AGENTS),
     }))

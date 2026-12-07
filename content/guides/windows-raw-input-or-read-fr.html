@@ -2,13 +2,13 @@
 <h1>Raw Input ou Interceptor READ pour deux claviers&nbsp;?</h1>
 <p class="article-lead">Utilise Raw Input pour distinguer deux claviers dans ton application. Utilise Interceptor Keyboard Mouse READ pour modifier les touches d’un seul clavier dans les autres applications Windows.</p>
 <h2 id="choisir">Choisir où appliquer le remappage</h2>
-<table>
+<div class="table-scroll"><table>
 <thead><tr><th scope="col">Objectif</th><th scope="col">Solution Windows</th></tr></thead>
 <tbody>
 <tr><td>Déclencher un raccourci différent pour chaque clavier dans ton application</td><td>Inscris ton application au flux clavier Raw Input avec <code>RegisterRawInputDevices</code>. Lis les messages <code>WM_INPUT</code> et identifie leur source avec <code>RAWINPUTHEADER.hDevice</code>.</td></tr>
 <tr><td>Modifier les touches qu’un seul clavier physique envoie aux autres applications pendant la capture</td><td>Utilise le pilote signé READ et son SDK C++17. Sélectionne le <code>DeviceID</code> complet, modifie les entrées voulues et retransmets celles que Windows doit recevoir.</td></tr>
 </tbody>
-</table>
+</table></div>
 <p>Raw Input est intégré à Windows. Récupère les détails du périphérique avec <code>GetRawInputDeviceInfo</code> quand un handle est disponible. L’option <code>RIDEV_NOLEGACY</code> agit sur les messages classiques de l’application inscrite. <a href="https://learn.microsoft.com/en-us/windows/win32/inputdev/about-raw-input">Présentation Microsoft de Raw Input</a> · <a href="https://learn.microsoft.com/en-us/windows/win32/inputdev/using-raw-input">Exemples Microsoft</a></p>
 <h2 id="tester-un-clavier">Tester un remappage sur un seul clavier</h2>
 <p>Prévois deux claviers, Windows 10 ou 11 x64 et un environnement de compilation C++17. Il faut les droits administrateur pour installer READ. Redémarre si l’installateur le demande, puis ouvre le visualiseur en administrateur. À chaque démarrage du noyau Windows, la démo offre jusqu’à une heure à compter de la première capture réussie. <a href="/fr/essayer-interceptor-read/">Téléchargements et configuration requise</a></p>
@@ -18,5 +18,9 @@
 <li>Ajoute l’exemple H/J à ta boucle de capture. Il échange les codes des deux touches sur le clavier sélectionné, à l’appui comme au relâchement. Dans un éditeur de texte, appuie sur H sur chaque clavier. Avec une disposition américaine, le clavier sélectionné produit J et l’autre produit H.</li>
 <li>Retransmets avec <code>Send</code> chaque entrée que Windows doit recevoir. Appelle <code>Close</code> à la fin de la capture, y compris en cas d’erreur. Si tu rebranches un clavier, identifie à nouveau son point de terminaison avant d’appliquer le remappage.</li>
 </ol>
+<figure>
+<img src="/assets/interceptor-read-viewer-keyboard.png" width="1200" height="800" loading="lazy" alt="Onglet Keyboard avec le dernier identifiant de périphérique sous la disposition du clavier.">
+<figcaption>Le visualiseur READ affiche le dernier identifiant sous la disposition du clavier. Cet aperçu utilise des entrées simulées.</figcaption>
+</figure>
 <p><a href="https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ/blob/main/docs/SELECTED-KEYBOARD.md">Exemple C++ et gestion de l’identifiant</a> · <a href="https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ/blob/main/docs/API.md">Méthodes du SDK et valeurs de retour</a></p>
 <p>La compatibilité dépend du parcours des entrées dans Windows et des éventuels filtres du fabricant. Vérifie le clavier, son mode de connexion et la version de Windows prévus pour ton projet. <a href="/fr/essayer-interceptor-read/#validation-demarrage">Résultats au démarrage et périmètre des tests</a></p>
