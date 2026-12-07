@@ -1,0 +1,28 @@
+{
+  "project": "Interceptor Keyboard Mouse READ",
+  "publisher": "TitanCSA",
+  "test_date": "2026-12-04",
+  "signed_demo": {
+    "driver_version": "1.0.11.27",
+    "release_tag": "demo-1.0.11.27-r1",
+    "release_url": "https://github.com/TitanCSA/Interceptor-Keyboard-Mouse-READ/releases/tag/demo-1.0.11.27-r1",
+    "demo_archive_sha256": "4ea1ac6fcd8b58880fff8e74f2817aec84b1541b761cc99dc2c7510fb9af21bb",
+    "sdk_version": "1.0.11.26",
+    "environment": "Hyper-V, Windows 10 22H2 build 19045, Secure Boot enabled and test signing disabled",
+    "observed_after_install_and_restart": {
+      "f7_presses": 20,
+      "f7_releases": 20,
+      "left_button_presses": 20,
+      "left_button_releases": 20
+    },
+    "device_reconnection_required": false,
+    "uninstall_completed": true
+  },
+  "controlled_startup_test": {
+    "builds": "Separate lab builds with a deliberately rejected startup read",
+    "environment": "Windows 11 Hyper-V guest with virtual keyboard and mouse",
+    "before_change": "Both boots lost keyboard and mouse input until the virtual devices were restarted.",
+    "after_change": "Both boots received the complete keyboard and mouse samples before device restart."
+  },
+  "limits": "The tests used virtual HID devices and establish behavior in the listed guests. Physical hardware and vendor-specific drivers require separate validation."
+}

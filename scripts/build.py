@@ -206,6 +206,8 @@ pages={
  'fr/remapper-manette-windows/':('Tester et remapper une manette sous Windows — TitanCSA','Installe la démo Interceptor Gamepad & Controller, vérifie la réponse de ta manette et essaie un exemple de zone morte du stick.','guides/gamepad-controller-first-run-fr.html'),
  'guides/gamepad-controller-first-run/':('Test and remap a physical gamepad on Windows — TitanCSA','Identify HID, XUSB, XInputHID or GIP input, use the signed controller demo and try the C++ stick deadzone example.','guides/gamepad-controller-first-run.html'),
  'guides/keyboard-mouse-first-run/':('Identify two keyboards on Windows with Interceptor Keyboard & Mouse — TitanCSA','Install the signed demo and use the input viewer to tell two keyboards apart before changing any mapping.','guides/keyboard-mouse-first-run.html'),
+ 'guides/windows-raw-input-or-read/':('Raw Input or Interceptor READ for two keyboards on Windows?','Identify two keyboards inside a Windows app with Raw Input, or remap one physical keyboard across apps with Interceptor READ. Follow a C++17 example.','guides/windows-raw-input-or-read.html'),
+ 'fr/raw-input-ou-interceptor-read/':('Raw Input ou Interceptor READ pour deux claviers sous Windows ?','Identifie deux claviers dans ton application avec Raw Input ou remappe un seul clavier dans les autres applications avec Interceptor READ.','guides/windows-raw-input-or-read-fr.html'),
  'fr/essayer-interceptor-read/':('Essayer Interceptor Keyboard Mouse READ sous Windows','Installe la démo signée et identifie un clavier ou une souris dans le visualiseur.','guides/interceptor-keyboard-mouse-read-fr.html'),
  'fr/essayer-interceptor/':('Essayer Interceptor avec un clavier, une souris ou une manette Windows','Installe la démo signée d’Interceptor. Vérifie les entrées dans le visualiseur ou compile le premier test du SDK C++.','guides/interceptor-first-run-fr.html'),
  'fr/tester-deux-claviers-windows/':('Identifier deux claviers sous Windows avec Interceptor Keyboard & Mouse — TitanCSA','Installe la démo signée et repère quel clavier envoie la touche dans le visualiseur.','guides/keyboard-mouse-first-run-fr.html'),
@@ -244,6 +246,7 @@ translations=(
     {'en':'guides/gamepad-controller-first-run/','fr':'fr/remapper-manette-windows/'},
     {'en':'projects/interceptor/','fr':'fr/essayer-interceptor/'},
     {'en':'projects/interceptor-keyboard-mouse-read/','fr':'fr/essayer-interceptor-read/'},
+    {'en':'guides/windows-raw-input-or-read/','fr':'fr/raw-input-ou-interceptor-read/'},
     {'en':'guides/keyboard-mouse-first-run/','fr':'fr/tester-deux-claviers-windows/'},
     {'en':'guides/interception-v2-migration/','fr':'fr/migrer-interception-v2/'},
     {'en':'guides/verify-windows-driver-package/','fr':'fr/verifier-pilote-windows/'},
@@ -297,8 +300,10 @@ reviewed.update(dict.fromkeys((
 ), '2026-11-27'))
 
 read_pages=('projects/interceptor-keyboard-mouse-read/', 'fr/essayer-interceptor-read/')
+read_guides=('guides/windows-raw-input-or-read/', 'fr/raw-input-ou-interceptor-read/')
 published_dates.update(dict.fromkeys(read_pages, '2026-12-01'))
-reviewed.update(dict.fromkeys(read_pages, '2026-12-01'))
+published_dates.update(dict.fromkeys(read_guides, '2026-12-07'))
+reviewed.update(dict.fromkeys(read_pages + read_guides, '2026-12-07'))
 
 
 def render(title,description,path,body,article=False):
@@ -513,6 +518,9 @@ reference_links.extend([
     f'- [npm and RubyGems package runtime checks]({BASE}assets/sdk-registry-runtime-2026-11-26.json)',
     f'- [Reproduce the Vdevice custom HID test]({BASE}guides/vdevice-custom-hid-test/)',
     f'- [Per-device AutoHotkey tutorial]({BASE}guides/autohotkey-remap-second-keyboard/)',
+    f'- [Choose Raw Input or Interceptor READ for two keyboards]({BASE}guides/windows-raw-input-or-read/)',
+    f'- [Choisir Raw Input ou Interceptor READ pour deux claviers]({BASE}fr/raw-input-ou-interceptor-read/)',
+    f'- [Interceptor READ demo 1.0.11.27 startup validation]({BASE}assets/interceptor-read-startup-validation-2026-12-04.json)',
     f'- [Deuxième clavier avec AutoHotkey v2]({BASE}fr/remapper-deuxieme-clavier-autohotkey/)',
     f'- [Benchmark results and scope]({BASE}TitanCSA-Benchmarks/)',
     f'- [Guide updates RSS feed]({BASE}rss.xml)',
