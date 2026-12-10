@@ -81,8 +81,8 @@
           "interception-v2"
         ]
       },
-      "demo": "1.0.11.27",
-      "tag": "demo-1.0.11.27-r1",
+      "demo": "1.0.11.28",
+      "tag": "demo-1.0.11.28-r1",
       "commercial_checked": "2026-12-01",
       "commercial": {
         "package_version": "1.0.10.21",
@@ -99,17 +99,17 @@
         "checksums": "SHA256SUMS.txt",
         "viewer": "InterceptorExampleUI.exe",
         "console_installer": "InterceptorSetupConsole.exe",
-        "archive": "Interceptor-Keyboard-Mouse-READ-1.0.11.27-demo.zip"
+        "archive": "Interceptor-Keyboard-Mouse-READ-1.0.11.28-demo.zip"
       },
       "sdk_sha256": "943fc775b9c9d19b8c552ca838a8f8f0e3db4d57fb1aca298fe28c4f8004b12d",
       "demo_asset_sha256": {
-        "installer": "b941586cdea0df667af93e1de13f0ced07405f1acf81e11c93fc0f09fb386e0b",
+        "installer": "1eeae38204cbba67c38dd9da4b735b213bec4856acaa15b908011d83b0033b0a",
         "examples": "86c8da5a548ed79340b6c90b3626148a6d2ac067f04f0e3db5fb3a0b9663ec56",
         "sdk": "943fc775b9c9d19b8c552ca838a8f8f0e3db4d57fb1aca298fe28c4f8004b12d",
-        "checksums": "f51be3c6b13440f0d290f4db6f5f36dcdd8ca6141bcb85ef365d24f59fe06a5d",
+        "checksums": "af7b73c0fa9bba34101ba2439526cad82ef9c58d201fd9a354c54a2467548d16",
         "viewer": "b6654c115159005a33750ba04f8a8db7f4a81e5cafecb79d7d232c46cffaed51",
-        "console_installer": "36a42e9bfeebf86b111dcec7a6f40d5dd61b8a2e0e0e0339f2ab3b8687556fdd",
-        "archive": "4ea1ac6fcd8b58880fff8e74f2817aec84b1541b761cc99dc2c7510fb9af21bb"
+        "console_installer": "14254d77c4d0fac0b6bc1ad37a88cbd3c31421d71e91399829ab0074e891b082",
+        "archive": "857d0d0d10411a81c6011a7945a5523aac9a2c7b88402e54382358a2094a805f"
       }
     },
     {
