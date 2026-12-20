@@ -118,11 +118,11 @@
         "windows_10_minimum_build": 16299,
         "documented_conflicts": ["interceptor"]
       },
-      "demo": "1.0.13.0",
-      "tag": "v1.0.13.0-demo",
+      "demo": "1.0.14.0",
+      "tag": "v1.0.14.0-demo",
       "commercial": {
-        "package_version": "1.0.1.1",
-        "driver_version": "1.0.0.0"
+        "package_version": "1.0.1.3",
+        "driver_version": "1.0.1.3"
       },
       "use": "Inspect and remap supported physical gamepad input, including stick curves and button mappings.",
       "api": "Controller-focused C++17 SDK",
@@ -130,20 +130,20 @@
       "note": "Compatibility varies by controller profile and transport. Check the matching HID, XUSB, XInputHID or GIP documentation.",
       "demo_files": {
         "installer": "InterceptorSetup.exe",
-        "examples": "Interceptor-Gamepad-Controller-1.0.13.0-Examples.zip",
-        "sdk": "Interceptor-Gamepad-Controller-SDK-1.0.13.0.zip",
+        "examples": "Interceptor-Gamepad-Controller-1.0.14.0-Examples.zip",
+        "sdk": "Interceptor-Gamepad-Controller-SDK-1.0.14.0.zip",
         "checksums": "SHA256SUMS.txt",
         "viewer": "InterceptorExampleUI.exe",
         "console_installer": "InterceptorSetupConsole.exe"
       },
-      "sdk_sha256": "f50d10483bdb4875c63a822c8d333768d6da4d54316b60a433b0d5670373ea02",
+      "sdk_sha256": "65de6bbf73742ac1f94b4393f1be3ee4050625e325fe0864bf862a7018ced46f",
       "demo_asset_sha256": {
-        "installer": "229838fd7b613fde86cedb53b05dbb991c84b406ca7a224a583c105b4fcba48d",
-        "examples": "8a40d0764eb44ad4c816e2f340a2d07be573f43a5a408c55093c79b8c41d881b",
-        "sdk": "f50d10483bdb4875c63a822c8d333768d6da4d54316b60a433b0d5670373ea02",
-        "checksums": "171d7c6f15c655cb59aace4ded72c06d4bc08c8853bddf1ac04c679a469f0eb7",
-        "viewer": "5e7b4441f79fd32888e5f0d0efcc5e034243e744eab84cd84f5117ef81daa2c9",
-        "console_installer": "bd07d14597b33fdd1255bd43476d84171b9c86819100d7d925ab6a82785d1e13"
+        "installer": "37693a19499e5cdfc762a03b61b0b9c7800c0d0dffee162b193f8feee5d96178",
+        "examples": "34924e65585ba775c090373a9abcc770e951e5fc9c95d287ad4b7cf703a5812c",
+        "sdk": "65de6bbf73742ac1f94b4393f1be3ee4050625e325fe0864bf862a7018ced46f",
+        "checksums": "a7e390abe28f41e8edabeacb3526c3fcb1e4652234ea28297c562fc649a9afb3",
+        "viewer": "5a1e3660f56bf5794d4a777547509ea7a7dd0b70ffc565c9283073f21aa88e60",
+        "console_installer": "7b7b6bccd2123ebe6507da628c467d7471664cbe3471725b7493ee1bc16a5c59"
       }
     },
     {
