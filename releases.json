@@ -119,7 +119,7 @@
         "documented_conflicts": ["interceptor"]
       },
       "demo": "1.0.14.0",
-      "tag": "v1.0.14.0-demo",
+      "tag": "v1.0.14.0-demo-r2",
       "commercial": {
         "package_version": "1.0.1.3",
         "driver_version": "1.0.1.3"
@@ -136,14 +136,14 @@
         "viewer": "InterceptorExampleUI.exe",
         "console_installer": "InterceptorSetupConsole.exe"
       },
-      "sdk_sha256": "65de6bbf73742ac1f94b4393f1be3ee4050625e325fe0864bf862a7018ced46f",
+      "sdk_sha256": "e82b558c355d7ea6be144f91c2a6816ebbde91ac198ab2a91be2271c39ec5a46",
       "demo_asset_sha256": {
-        "installer": "37693a19499e5cdfc762a03b61b0b9c7800c0d0dffee162b193f8feee5d96178",
-        "examples": "34924e65585ba775c090373a9abcc770e951e5fc9c95d287ad4b7cf703a5812c",
-        "sdk": "65de6bbf73742ac1f94b4393f1be3ee4050625e325fe0864bf862a7018ced46f",
-        "checksums": "a7e390abe28f41e8edabeacb3526c3fcb1e4652234ea28297c562fc649a9afb3",
-        "viewer": "5a1e3660f56bf5794d4a777547509ea7a7dd0b70ffc565c9283073f21aa88e60",
-        "console_installer": "7b7b6bccd2123ebe6507da628c467d7471664cbe3471725b7493ee1bc16a5c59"
+        "installer": "2d513ad91da8153bcd44ee57f6318bd9bfd52aed029c22f32a84634221fa3059",
+        "examples": "14335a07be5f383d1448d18a6e6d83b8d1d2b965c1d8bd05adbefa96762ef8f3",
+        "sdk": "e82b558c355d7ea6be144f91c2a6816ebbde91ac198ab2a91be2271c39ec5a46",
+        "checksums": "6e0edbe4449bfebc5c8f956f736653ed0e86c50d53f5016092195966c010174c",
+        "viewer": "499296f4c4fda2b84e1cb2a06a3de444946986080ab93be2b0e7435fe38ed91c",
+        "console_installer": "69a5b7d8c545e88ba6907517b40dcd6374d27af8c723eedcf54b0e9f2109986e"
       }
     },
     {
